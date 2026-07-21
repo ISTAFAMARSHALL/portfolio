@@ -4,6 +4,7 @@ import AboutMeSection from "@/components/about-me-section";
 import PortfolioHighlights from "@/components/portfolio-highlights";
 import SkillsSection from "@/components/skills-section";
 import ContactSection from "@/components/contact-section";
+import ServicesSection from "@/components/services-section";
 
 export default function Home() {
   return (
@@ -13,6 +14,7 @@ export default function Home() {
         <HeroSection/>
         <AboutMeSection/>
         <PortfolioHighlights/>
+        <ServicesSection/>
         <SkillsSection/>
         <ContactSection/>
        

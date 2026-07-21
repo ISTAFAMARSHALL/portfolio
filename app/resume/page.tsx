@@ -20,7 +20,7 @@ export default function ResumePage() {
       <div className={styles.headerWrapper}>
         <h1 className={styles.heading}>My Resume</h1>
         <a
-          href="/resumes/New_Resume_Sept 2024.pdf"
+          href="/resumes/NEW-FRONT_END-RESUME-ver.-2.pdf"
           download="Istafa_A_Marshall_Resume.pdf"
           className={styles.downloadButton}
           aria-label="Download My Resume"

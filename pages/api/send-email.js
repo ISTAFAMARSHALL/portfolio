@@ -36,6 +36,7 @@ async function sendEmail({ to, from, subject, text, html }) {
     if (error.response) {
       console.error('Error response body:', error.response.body);
     }
+    throw error;
   }
 }
 
