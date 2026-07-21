@@ -1,7 +1,14 @@
 import React from "react";
+import type { Metadata } from "next";
 import profileIMG from "@/public/images/profile/C65EE828-4A30-462F-97EB-20BD146599E1_4_5005_c.jpeg";
 import styles from "./page.module.css";
 import Image from "next/image";
+
+export const metadata: Metadata = {
+  title: "About Me",
+  description:
+    "Istafa Anthony Marshall's path from Navy Cryptologic Technician to customer service leader to front-end developer and product builder.",
+};
 
 export default function AboutMe() {
   const timelineEvents = [
@@ -25,9 +32,9 @@ export default function AboutMe() {
     },
     {
       date: "2022 - Present",
-      title: "Software Developer | Code By Istafa",
+      title: "Front-End Developer & Product Builder | Code By Istafa",
       description:
-        "Freelance developer building responsive web applications with a focus on user experience and performance.",
+        "Freelance developer building responsive websites and app interfaces with a focus on user experience and performance.",
     },
   ];
 
@@ -37,7 +44,7 @@ export default function AboutMe() {
     "Next.js",
     "Ruby on Rails",
     "CSS & HTML",
-    "API Integration (e.g., MailJet)",
+    "API Integration (e.g., Mailjet)",
     "Git/GitHub",
   ];
 
@@ -48,27 +55,32 @@ export default function AboutMe() {
 
   return (
     <section className={styles.aboutSection}>
-      <h1 className={styles.heading}>About Me</h1>
+      <span className={styles.eyebrow}>About Me</span>
+      <h1 className={styles.heading}>Istafa Anthony Marshall</h1>
+      <p className={styles.role}>Front-End Developer &amp; Product Builder</p>
       <div className={styles.content}>
         {/* Profile Section */}
         <Image
           src={profileIMG}
-          alt="Istafa A Marshall"
+          alt="Istafa Anthony Marshall"
           width={500}
           height={650}
           className={styles.profileImage}
         />
         <div className={styles.text}>
           <p>
-            From a young age, I was captivated by technology. Whether it was
-            setting up my grandfather&apos;s new gadgets or fixing electronic
-            devices, I was always the go-to tech enthusiast.
+            My path into technology started early &mdash; setting up gadgets and
+            fixing electronics for family was second nature long before it was a
+            career. That curiosity led me to programming in high school, then
+            into the Navy as a Cryptologic Technician working on anti-missile
+            defense systems, where precision and discipline weren&apos;t optional.
           </p>
           <p>
-            My journey began with programming in high school and later as a
-            Cryptologic Technician in the Navy. Today, as a software developer,
-            I blend my technical expertise and customer-focused approach to
-            create impactful applications.
+            From there, I spent over 15 years in customer-facing leadership,
+            learning how to understand people, manage expectations, and deliver
+            results under pressure. Today, as a front-end developer and product
+            builder, I bring that same discipline and user-first mindset to
+            building websites and app interfaces for real businesses.
           </p>
         </div>
       </div>
@@ -77,8 +89,8 @@ export default function AboutMe() {
       <div className={styles.timelineSection}>
         <h2 className={styles.subheading}>Career Timeline</h2>
         <div className={styles.timeline}>
-          {timelineEvents.map((event, index) => (
-            <div key={index} className={styles.timelineEvent}>
+          {timelineEvents.map((event) => (
+            <div key={event.title} className={styles.timelineEvent}>
               <div className={styles.timelineDate}>{event.date}</div>
               <div className={styles.timelineContent}>
                 <h3 className={styles.timelineTitle}>{event.title}</h3>
@@ -95,16 +107,16 @@ export default function AboutMe() {
       <div className={styles.skillsCertificationsSection}>
         <h2 className={styles.subheading}>Skills</h2>
         <ul className={styles.skillsList}>
-          {skills.map((skill, index) => (
-            <li key={index} className={styles.skillItem}>
+          {skills.map((skill) => (
+            <li key={skill} className={styles.skillItem}>
               {skill}
             </li>
           ))}
         </ul>
         <h2 className={styles.subheading}>Certifications</h2>
         <ul className={styles.certificationsList}>
-          {certifications.map((certification, index) => (
-            <li key={index} className={styles.certificationItem}>
+          {certifications.map((certification) => (
+            <li key={certification} className={styles.certificationItem}>
               {certification}
             </li>
           ))}
