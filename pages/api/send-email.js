@@ -13,12 +13,12 @@ async function sendEmail({ to, from, subject, text, html }) {
         {
           From: {
             Email: from,
-            Name: 'Your Name'
+            Name: 'Code By Istafa'
           },
           To: [
             {
               Email: to,
-              Name: 'Recipient Name'
+              Name: 'Istafa Anthony Marshall'
             }
           ],
           Subject: subject,
