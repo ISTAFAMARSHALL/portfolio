@@ -1,166 +1,127 @@
-import React from "react";
+import Link from "next/link";
+import Image from "next/image";
 import styles from "./page.module.css";
 import ImageSlideShow from "@/components/image-slide-show";
+import { getProjectBySlug } from "@/lib/projects";
 
-const projects = {
-  "more-than-just-a-lunch": {
-    title: "More Than Just a Lunch App",
-    description:
-      "A dynamic and responsive web app allowing users to register for events, read testimonials, and learn about the organization's mission.",
-    technologies: ["Next.js", "React", "MailJet API"],
-    features: [
-      "Event registration and management",
-      "Dynamic and user-friendly interface",
-      "Email integration with MailJet API",
-    ],
-    image: "/images/more-than-just-a-lunch.png",
-  },
-  "smart-buy": {
-    title: "Smart Buy",
-    description:
-      "An innovative e-commerce platform inspired by Best Buy, designed to deliver an exceptional online shopping experience.",
-    technologies: ["React", "Ruby on Rails"],
-    features: [
-      "User account and order management",
-      "Extensive product catalog",
-      "Secure and scalable architecture",
-    ],
-    image: "/images/smart-buy.png",
-  },
-  "stims": {
-    title: "S.T.I.M.S",
-    description:
-      "An advanced educational management tool optimized for seamless teacher-student interaction and academic tracking.",
-    technologies: ["React", "Ruby on Rails"],
-    features: [
-      "Class scheduling and progress tracking",
-      "User-specific interfaces for teachers and students",
-      "Efficient academic data management",
-    ],
-    image: "/images/stims.png",
-  },
-};
+function initialsFor(title) {
+  return title
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("")
+    .toUpperCase();
+}
+
+export function generateMetadata({ params }) {
+  const project = getProjectBySlug(params?.slug);
+  if (!project) {
+    return { title: "Project Not Found" };
+  }
+  return {
+    title: project.title,
+    description: project.description,
+  };
+}
 
 export default function ProjectSlugPage({ params }) {
-  const project = projects[params?.slug];
+  const project = getProjectBySlug(params?.slug);
 
   if (!project) {
-    return <p>Project not found</p>;
+    return <p className={styles.notFound}>Project not found</p>;
   }
 
   return (
     <section className={styles.projectSection}>
-      <h2 className={styles.title}>{project.title}</h2>
-      <ImageSlideShow slug={params?.slug} />
-      <p className={styles.description}>{project.description}</p>
-      <h3 className={styles.subheading}>Technologies Used:</h3>
-      <ul className={styles.techList}>
-        {project.technologies.map((tech, idx) => (
-          <li key={idx} className={styles.techItem}>
-            {tech}
-          </li>
-        ))}
-      </ul>
-      <h3 className={styles.subheading}>Key Features:</h3>
-      <ul className={styles.featureList}>
-        {project.features.map((feature, idx) => (
-          <li key={idx} className={styles.featureItem}>
-            {feature}
-          </li>
-        ))}
-      </ul>
+      <div className={styles.container}>
+        <Link href="/portfolio" className={styles.backLink}>
+          &larr; Back to all projects
+        </Link>
+        <span className={styles.typeBadge}>{project.typeBadge}</span>
+        <h1 className={styles.title}>{project.title}</h1>
+
+        <div className={styles.slideshowFrame}>
+          {project.hasGallery ? (
+            <ImageSlideShow slug={project.slug} />
+          ) : project.image ? (
+            <Image
+              src={project.image}
+              alt={project.title}
+              className={styles.singleImage}
+            />
+          ) : (
+            <div className={styles.imagePlaceholder}>
+              <span className={styles.imagePlaceholderInitials}>
+                {initialsFor(project.title)}
+              </span>
+              <span className={styles.imagePlaceholderLabel}>
+                Screenshots coming soon
+              </span>
+            </div>
+          )}
+        </div>
+
+        <div className={styles.detailGrid}>
+          <div className={styles.detailCard}>
+            <h2 className={styles.subheading}>Problem</h2>
+            <p className={styles.description}>{project.purpose}</p>
+          </div>
+          <div className={styles.detailCard}>
+            <h2 className={styles.subheading}>What I Built</h2>
+            <p className={styles.description}>{project.description}</p>
+          </div>
+          <div className={styles.detailCard}>
+            <h2 className={styles.subheading}>Result</h2>
+            <p className={styles.description}>{project.result}</p>
+          </div>
+        </div>
+
+        {project.technologies.length > 0 ? (
+          <>
+            <h3 className={styles.subheading}>Technologies Used</h3>
+            <ul className={styles.techList}>
+              {project.technologies.map((tech) => (
+                <li key={tech} className={styles.techItem}>
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
+
+        {project.features.length > 0 ? (
+          <>
+            <h3 className={styles.subheading}>Key Features</h3>
+            <ul className={styles.featureList}>
+              {project.features.map((feature) => (
+                <li key={feature} className={styles.featureItem}>
+                  {feature}
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
+
+        {project.metaBadge ? (
+          <p className={styles.metaBadge}>{project.metaBadge}</p>
+        ) : null}
+
+        <div className={styles.projectLinks}>
+          {project.links.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${link.label} — ${project.title}`}
+              className={styles.projectLink}
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
-
-// "use client";
-
-// import React, { useEffect, useState } from "react";
-// import styles from "./page.module.css";
-// import ImageSlideShow from "@/components/image-slide-show";
-
-// const projects = {
-//   "more-than-just-a-lunch": {
-//     title: "More Than Just a Lunch App",
-//     description:
-//       "A dynamic and responsive web app allowing users to register for events, read testimonials, and learn about the organization's mission.",
-//     technologies: ["Next.js", "React", "MailJet API"],
-//     features: [
-//       "Event registration and management",
-//       "Dynamic and user-friendly interface",
-//       "Email integration with MailJet API",
-//     ],
-//     image: "/images/more-than-just-a-lunch.png",
-//   },
-//   "smart-buy": {
-//     title: "Smart Buy",
-//     description:
-//       "An innovative e-commerce platform inspired by Best Buy, designed to deliver an exceptional online shopping experience.",
-//     technologies: ["React", "Ruby on Rails"],
-//     features: [
-//       "User account and order management",
-//       "Extensive product catalog",
-//       "Secure and scalable architecture",
-//     ],
-//     image: "/images/smart-buy.png",
-//   },
-//   "stims": {
-//     title: "S.T.I.M.S",
-//     description:
-//       "An advanced educational management tool optimized for seamless teacher-student interaction and academic tracking.",
-//     technologies: ["React", "Ruby on Rails"],
-//     features: [
-//       "Class scheduling and progress tracking",
-//       "User-specific interfaces for teachers and students",
-//       "Efficient academic data management",
-//     ],
-//     image: "/images/stims.png",
-//   },
-// };
-
-// export default function ProjectSlugPage({ params }) {
-//   const [slug, setSlug] = useState(null);
-//   const [project, setProject] = useState(null);
-
-//   useEffect(() => {
-//     async function fetchParams() {
-//       const resolvedParams = await params;
-//       setSlug(resolvedParams.slug);
-//     }
-//     fetchParams();
-//   }, [params]);
-
-//   useEffect(() => {
-//     if (slug) {
-//       setProject(projects[slug]);
-//     }
-//   }, [slug]);
-
-//   if (!project) {
-//     return <p>Loading...</p>;
-//   }
-
-//   return (
-//     <section className={styles.projectSection}>
-//       <h2 className={styles.title}>{project.title}</h2>
-//       <ImageSlideShow slug={slug} fill style={{ width: "auto", height: "auto" }} />
-//       <p className={styles.description}>{project.description}</p>
-//       <h3 className={styles.subheading}>Technologies Used:</h3>
-//       <ul className={styles.techList}>
-//         {project.technologies.map((tech, idx) => (
-//           <li key={idx} className={styles.techItem}>
-//             {tech}
-//           </li>
-//         ))}
-//       </ul>
-//       <h3 className={styles.subheading}>Key Features:</h3>
-//       <ul className={styles.featureList}>
-//         {project.features.map((feature, idx) => (
-//           <li key={idx} className={styles.featureItem}>
-//             {feature}
-//           </li>
-//         ))}
-//       </ul>
-//     </section>
-//   );
-// }
