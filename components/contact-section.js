@@ -84,7 +84,13 @@ export default function ContactSection() {
     return (
         <section className={styles.contactSection} id="contact">
             <div className={styles.container}>
-                <h2 className={styles.heading}>Get In Touch</h2>
+                <span className={styles.eyebrow}>Contact</span>
+                <h2 className={styles.heading}>Let&rsquo;s Build Something</h2>
+                <p className={styles.intro}>
+                    Whether you&rsquo;re a business that needs a website, a recruiter
+                    looking to connect, or a collaborator with an idea &mdash; I&rsquo;d
+                    like to hear from you.
+                </p>
                 <p className={styles.emailCTA}>
                     Or email me directly at{" "}
                     <a href="mailto:istafamarshall@me.com">istafamarshall@me.com</a>
@@ -127,7 +133,7 @@ export default function ContactSection() {
                         ></textarea>
                     </div>
                     <button type="submit" className={styles.submitButton}>
-                        Send Message
+                        Send Message &rarr;
                     </button>
 
                     {/* Form Errors */}
