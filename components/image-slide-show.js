@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react';
 
 import Image from 'next/image'
+import styles from './image-slide-show.module.css'
 
 import maybellineImg1 from '@/public/images/projects/maybelline/Maybelline Catelog Screenshot.jpeg'
 import maybellineImg2 from '@/public/images/projects/maybelline/Maybelline Catelog Screenshot 2.png'
@@ -36,6 +37,12 @@ import moreThanJustaLunchappImg4 from '@/public/images/projects/more-than-just-a
 import moreThanJustaLunchappImg5 from '@/public/images/projects/more-than-just-a-lunch/More than Just a Lunch IMG 5.png'
 import moreThanJustaLunchappImg6 from '@/public/images/projects/more-than-just-a-lunch/More than Just a Lunch IMG 6.png'
 
+import pauseteeveeImg1 from '@/public/images/projects/pause-teevee/Pause TeeVee Screenshot.png'
+import pauseteeveeImg2 from '@/public/images/projects/pause-teevee/Pause TeeVee Screenshot 2.png'
+import pauseteeveeImg3 from '@/public/images/projects/pause-teevee/Pause TeeVee Screenshot 3.png'
+import pauseteeveeImg4 from '@/public/images/projects/pause-teevee/Pause TeeVee Screenshot 4.png'
+import pauseteeveeImg5 from '@/public/images/projects/pause-teevee/Pause TeeVee Screenshot 5.png'
+
 let allImgs = [
     {image: smartbuyImg1, alt:'smartbuyImg1'},
     {image: smartbuyImg2, alt:'smartbuyImg2'},
@@ -63,6 +70,11 @@ let allImgs = [
     {image: moreThanJustaLunchappImg4, alt:'more-than-just-a-lunch-appIMG4'},
     {image: moreThanJustaLunchappImg5, alt:'more-than-just-a-lunch-appIMG6'},
     {image: moreThanJustaLunchappImg6, alt:'more-than-just-a-lunch-appIMG6'},
+    {image: pauseteeveeImg1, alt:'pauseteeveeImg1'},
+    {image: pauseteeveeImg2, alt:'pauseteeveeImg2'},
+    {image: pauseteeveeImg3, alt:'pauseteeveeImg3'},
+    {image: pauseteeveeImg4, alt:'pauseteeveeImg4'},
+    {image: pauseteeveeImg5, alt:'pauseteeveeImg5'},
 ]
 
 export default function ImageSlideShow (props) {
@@ -82,11 +94,13 @@ export default function ImageSlideShow (props) {
     let selectedProjectsImgs = allImgs.filter((item) => item.alt.includes(props.slug.split('-').shift()));
 
     return (
-        <div >
+        <div className={styles.slideWrapper}>
             <Image
-                style={{width: '900px' , height: '600px'}}
+                className={styles.slideImage}
                 src={selectedProjectsImgs[currentImageIndex].image}
                 alt={selectedProjectsImgs[currentImageIndex].alt}
+                fill
+                sizes="(max-width: 800px) 100vw, 800px"
                 priority
             />
       </div>

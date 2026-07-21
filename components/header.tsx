@@ -21,12 +21,12 @@ export default function Header() {
     <header className={styles.header} id="head">
       <div className={styles.headerInner}>
         {/* Branding Section */}
-        <a href=".." className={styles.brand}>
-          Code By Istafa
-        </a>
-        <span className={styles.brandTagline}>
-          Creating meaningful apps through innovation
-        </span>
+        <Link href="/" className={styles.brandGroup}>
+          <span className={styles.brand}>Code By Istafa</span>
+          <span className={styles.brandTagline}>
+            Istafa Anthony Marshall &mdash; Front-End Developer &amp; Product Builder
+          </span>
+        </Link>
 
         {/* Navigation Links */}
         <nav className={styles.nav}>
@@ -41,6 +41,9 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
+          <Link href="/#contact" className={styles.navCta}>
+            Start a Project
+          </Link>
         </nav>
 
         {/* Mobile Menu Toggle */}
@@ -82,6 +85,7 @@ export default function Header() {
             <Link
               href={link.href}
               key={link.href}
+              onClick={() => setIsMenuOpen(false)}
               className={`${styles.mobileNavLink} ${
                 pathname === link.href ? styles.navLinkActive : ""
               }`}
@@ -89,6 +93,13 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
+          <Link
+            href="/#contact"
+            onClick={() => setIsMenuOpen(false)}
+            className={styles.mobileNavCta}
+          >
+            Start a Project
+          </Link>
         </nav>
       )}
     </header>

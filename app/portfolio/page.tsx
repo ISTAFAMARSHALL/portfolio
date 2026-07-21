@@ -1,90 +1,114 @@
-"use client";
-
-import React from "react";
+import type { Metadata } from "next";
 import styles from "./page.module.css";
-
-import moreThanJustaLunchappImg from '@/public/images/projects/more-than-just-a-lunch/More than Just a Lunch IMG 1.png'
-
-import smartBuyImg from '@/public/images/projects/smart-buy/SmartBuy Screenshot .jpeg'
-
-import stimsimg from '@/public/images/projects/stims/S.T.I.M.S Screenshot .jpeg'
 import Image from "next/image";
+import { projects } from "@/lib/projects";
 
-const projects = [
-  {
-    slug: "more-than-just-a-lunch",
-    title: "More Than Just a Lunch App",
-    description:
-      "A dynamic and responsive web app allowing users to register for events, read testimonials, and learn about the organization's mission.",
-    technologies: ["Next.js", "React", "MailJet API"],
-    liveDemo: "https://nww-website-lunch-3.vercel.app", 
-    codeRepository: "https://github.com/ISTAFAMARSHALL/nww-website3.0",
-    image: moreThanJustaLunchappImg,
-  },
-  {
-    slug: "smart-buy",
-    title: "Smart Buy",
-    description:
-      "An innovative e-commerce platform inspired by Best Buy, designed to deliver an exceptional online shopping experience.",
-    technologies: ["React", "Ruby on Rails"],
-    liveDemo: "https://next-commerce-app-alpha.vercel.app/",
-    codeRepository: "https://github.com/ISTAFAMARSHALL/next-commerce-app",
-    image: smartBuyImg,
-  },
-  {
-    slug: "stims",
-    title: "S.T.I.M.S",
-    description:
-      "An advanced educational management tool optimized for seamless teacher-student interaction and academic tracking.",
-    technologies: ["React", "Ruby on Rails"],
-    liveDemo: "",
-    codeRepository: "https://github.com/ISTAFAMARSHALL/S.T.I.M.S",
-    image: stimsimg,
-  },
-];
+export const metadata: Metadata = {
+  title: "Portfolio",
+  description:
+    "Case studies of websites and applications built by Istafa Anthony Marshall, front-end developer and product builder.",
+};
+
+function initialsFor(title: string) {
+  return title
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("")
+    .toUpperCase();
+}
 
 export default function PortfolioPage() {
   return (
     <section className={styles.projectsSection}>
-      <h2 className={styles.heading}>Projects</h2>
-      <div className={styles.projectsGrid}>
-        {projects.map((project, index) => (
-          <div key={index} className={styles.projectCard}>
-            <Image
-              src={project.image}
-              alt={project.title}
-              className={styles.projectImage}
-            />
-            <h3 className={styles.projectTitle}>{project.title}</h3>
-            <p className={styles.projectDescription}>{project.description}</p>
-            <ul className={styles.techList}>
-              {project.technologies.map((tech, idx) => (
-                <li key={idx} className={styles.techItem}>
-                  {tech}
-                </li>
-              ))}
-            </ul>
-            <div className={styles.projectLinkList} >
-              <a href={`/portfolio/${project.slug}`} className={styles.projectLink}>
-                View Details
-              </a>
-              { project.liveDemo ? (<a href={`${project.liveDemo}`} 
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.projectLink}
-              >
-                Live Demo
-              </a>) : null}
-              { project.codeRepository ? (<a href={`${project.codeRepository}`} 
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.projectLink}
-              >
-                Code Repository
-              </a>) : null }
+      <div className={styles.container}>
+        <span className={styles.eyebrow}>Portfolio</span>
+        <h1 className={styles.heading}>Projects</h1>
+        <p className={styles.intro}>
+          Real projects I&rsquo;ve designed and built, from client launches to
+          full-stack prototypes and shipped apps.
+        </p>
+        <div className={styles.projectsGrid}>
+          {projects.map((project) => (
+            <div key={project.slug} className={styles.projectCard}>
+              {project.image ? (
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  className={styles.projectImage}
+                />
+              ) : (
+                <div className={styles.projectImagePlaceholder}>
+                  <span className={styles.projectImagePlaceholderInitials}>
+                    {initialsFor(project.title)}
+                  </span>
+                  <span className={styles.projectImagePlaceholderLabel}>
+                    Screenshot coming soon
+                  </span>
+                </div>
+              )}
+              <div className={styles.cardBody}>
+                <span className={styles.typeBadge}>{project.typeBadge}</span>
+                <h3 className={styles.projectTitle}>{project.title}</h3>
+                <p className={styles.projectMeta}>
+                  <strong>Problem:</strong> {project.purpose}
+                </p>
+                <p className={styles.projectMeta}>
+                  <strong>What I built:</strong> {project.description}
+                </p>
+                <p className={styles.projectMeta}>
+                  <strong>Result:</strong> {project.result}
+                </p>
+                {project.technologies.length > 0 ? (
+                  <ul className={styles.techList}>
+                    {project.technologies.map((tech) => (
+                      <li key={tech} className={styles.techItem}>
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                {project.metaBadge ? (
+                  <p className={styles.metaBadge}>{project.metaBadge}</p>
+                ) : null}
+                <div className={styles.projectLinkList}>
+                  <a
+                    href={`/portfolio/${project.slug}`}
+                    className={styles.projectLink}
+                  >
+                    View Details
+                  </a>
+                  {project.links.map((link) => (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${link.label} — ${project.title}`}
+                      className={styles.projectLink}
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+
+          <div className={`${styles.projectCard} ${styles.comingSoonCard}`}>
+            <div className={styles.cardBody}>
+              <h3 className={styles.projectTitle}>More Projects Launching Soon</h3>
+              <p className={styles.projectMeta}>
+                New product builds are in progress. Check back for updates, or{" "}
+                <a href="/#contact" className={styles.inlineLink}>
+                  get in touch
+                </a>{" "}
+                to hear more.
+              </p>
             </div>
           </div>
-        ))}
+        </div>
       </div>
     </section>
   );

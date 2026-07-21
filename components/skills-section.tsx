@@ -1,32 +1,59 @@
 import styles from "./skills-section.module.css";
-import { FaHtml5, FaCss3Alt, FaJsSquare, FaReact } from "react-icons/fa";
-import { SiNextdotjs, SiSqlite, SiPostgresql } from "react-icons/si";
+import {
+    FaHtml5,
+    FaCss3Alt,
+    FaJsSquare,
+    FaReact,
+    FaGitAlt,
+    FaGithub,
+} from "react-icons/fa";
+import { SiNextdotjs, SiSqlite, SiPostgresql, SiRubyonrails } from "react-icons/si";
+
+const skillCategories = [
+    {
+        title: "Frontend",
+        skills: [
+            { name: "React", icon: <FaReact /> },
+            { name: "Next.js", icon: <SiNextdotjs /> },
+            { name: "JavaScript", icon: <FaJsSquare /> },
+            { name: "HTML5", icon: <FaHtml5 /> },
+            { name: "CSS3", icon: <FaCss3Alt /> },
+        ],
+    },
+    {
+        title: "Backend & Data",
+        skills: [
+            { name: "Ruby on Rails", icon: <SiRubyonrails /> },
+            { name: "PostgreSQL", icon: <SiPostgresql /> },
+            { name: "SQLite", icon: <SiSqlite /> },
+        ],
+    },
+    {
+        title: "Tools",
+        skills: [
+            { name: "Git", icon: <FaGitAlt /> },
+            { name: "GitHub", icon: <FaGithub /> },
+        ],
+    },
+];
 
 export default function SkillsSection() {
-    const skills = [
-        { name: "HTML5", icon: <FaHtml5 />, proficiency: 100 },
-        { name: "CSS3", icon: <FaCss3Alt />, proficiency: 85 },
-        { name: "JavaScript", icon: <FaJsSquare />, proficiency: 100 },
-        { name: "React", icon: <FaReact />, proficiency: 100 },
-        { name: "Next.js", icon: <SiNextdotjs />, proficiency: 100 },
-        { name: "SQLite", icon: <SiSqlite />, proficiency: 80 },
-        { name: "PostgreSQL", icon: <SiPostgresql />, proficiency: 80 },
-    ];
-
     return (
         <section className={styles.skillsSection}>
             <div className={styles.container}>
+                <span className={styles.eyebrow}>Skills</span>
                 <h2 className={styles.heading}>Technical Skills</h2>
-                <div className={styles.skillsGrid}>
-                    {skills.map((skill, index) => (
-                        <div key={index} className={styles.skillCard}>
-                            <div className={styles.icon}>{skill.icon}</div>
-                            <h3 className={styles.skillName}>{skill.name}</h3>
-                            <div className={styles.proficiencyBar}>
-                                <div
-                                    className={styles.proficiency}
-                                    style={{ width: `${skill.proficiency}%` }}
-                                ></div>
+                <div className={styles.categories}>
+                    {skillCategories.map((category) => (
+                        <div key={category.title} className={styles.categoryCard}>
+                            <h3 className={styles.categoryTitle}>{category.title}</h3>
+                            <div className={styles.skillsGrid}>
+                                {category.skills.map((skill) => (
+                                    <div key={skill.name} className={styles.skillPill}>
+                                        <span className={styles.icon}>{skill.icon}</span>
+                                        <span className={styles.skillName}>{skill.name}</span>
+                                    </div>
+                                ))}
                             </div>
                         </div>
                     ))}
