@@ -1,99 +1,23 @@
-/* PortfolioHighlights.module.css */
-
-.portfolioSection {
-    padding: 4rem 2rem;
-    background-color: #f9fafb;
-}
-
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    text-align: center;
-}
-
-.heading {
-    font-size: 2.5rem;
-    font-weight: bold;
-    margin-bottom: 2rem;
-    color: #1f2937;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
-    justify-items: center;
-}
-
-.projectCard {
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.projectCard:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
-}
-
-.projectImage {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-
-.projectTitle {
-    font-size: 1.5rem;
-    font-weight: bold;
-    margin: 1rem 0 0.5rem;
-    color: #1f2937;
-}
-
-.projectDescription {
-    font-size: 1rem;
-    color: #4b5563;
-    margin-bottom: 1rem;
-    padding: 0 1rem;
-}
-
-.projectLinks {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    padding: 1rem;
-}
-
-.projectLink {
-    text-decoration: none;
-    color: #4f46e5;
-    font-weight: bold;
-    border: 1px solid #4f46e5;
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
-    transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.projectLink:hover {
-    background-color: #4f46e5;
-    color: #ffffff;
-}
-
-.viewAllButton {
-    display: inline-block;
-    margin-top: 2rem;
-    padding: 0.75rem 1.5rem;
-    background-color: #4f46e5;
-    color: #ffffff;
-    text-decoration: none;
-    font-size: 1.125rem;
-    font-weight: bold;
-    border-radius: 4px;
-    transition: background-color 0.3s ease;
-}
-
-.viewAllButton:hover {
-    background-color: #3730a3;
-}
+.portfolioSection { padding:7rem 1.5rem; background:linear-gradient(180deg,transparent,#0b111d 30%,transparent); }
+.container { max-width:1180px; margin:auto; }
+.heading { max-width:740px; margin-bottom:2.8rem; font-size:clamp(2.1rem,4.2vw,3.8rem); letter-spacing:-.06em; line-height:1.04; }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.projectCard { overflow:hidden; border:1px solid var(--line); border-radius:var(--radius-lg); background:rgba(255,255,255,.035); }
+.projectImage { display:block; width:100%; height:250px; object-fit:cover; object-position:top; border-bottom:1px solid var(--line); }
+.projectPlaceholder { display:flex; min-height:250px; padding:1.5rem; flex-direction:column; justify-content:flex-end; gap:.45rem; background:radial-gradient(circle at 78% 20%,rgba(102,227,255,.24),transparent 30%),linear-gradient(135deg,#131c30,#0b111d 58%,#1c1734); border-bottom:1px solid var(--line); }
+.projectPlaceholder span { color:var(--aqua); font:600 .72rem var(--font-roboto-mono); letter-spacing:.1em; text-transform:uppercase; }
+.projectPlaceholder strong { max-width:85%; font-size:clamp(1.6rem,4vw,2.5rem); letter-spacing:-.05em; line-height:1; }
+.cardContent { padding:1.5rem; }
+.projectNumber { color:var(--aqua); font:600 .72rem var(--font-roboto-mono); letter-spacing:.08em; text-transform:uppercase; }
+.projectTitle { margin:.6rem 0; font-size:1.55rem; letter-spacing:-.035em; }
+.projectDescription,.meta { color:var(--muted); line-height:1.62; }
+.meta { margin-top:1rem; font-size:.92rem; }
+.meta strong { color:var(--ink); }
+.techList { display:flex; flex-wrap:wrap; gap:.45rem; margin:1.25rem 0; list-style:none; }
+.techList li { padding:.3rem .55rem; border:1px solid var(--line); border-radius:99px; color:var(--muted); font-size:.75rem; }
+.projectLinks { display:flex; align-items:center; gap:1rem; }
+.projectLink { font-weight:700; }
+.demoLink { color:var(--aqua); font-size:.9rem; }
+.viewAllButton { display:inline-flex; margin-top:2rem; padding:.85rem 1.15rem; border:1px solid var(--line); border-radius:.7rem; font-weight:700; transition:border-color .2s ease; }
+.viewAllButton:hover { border-color:var(--aqua); }
+@media(max-width:720px){.portfolioSection{padding-block:5rem}.grid{grid-template-columns:1fr}.projectImage,.projectPlaceholder{min-height:220px;height:220px}}

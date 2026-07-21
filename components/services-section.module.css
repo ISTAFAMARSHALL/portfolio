@@ -1,0 +1,9 @@
+.section { max-width: 1180px; margin: 0 auto; padding: 7rem 1.5rem; }
+.intro { max-width: 660px; margin-bottom: 2.5rem; }
+.intro h2 { font-size: clamp(2rem, 4vw, 3.6rem); letter-spacing: -.055em; line-height: 1.05; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+.card { min-height: 230px; padding: 1.75rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); transition: transform .25s ease, border-color .25s ease, background .25s ease; }
+.card:hover { transform: translateY(-5px); border-color: rgba(102, 227, 255, .48); background: rgba(255,255,255,.08); }
+.card span { color: var(--aqua); font: 600 .78rem var(--font-roboto-mono); }
+.card h3 { margin: 3rem 0 .7rem; font-size: 1.4rem; }.card p { max-width: 32rem; color: var(--muted); line-height: 1.65; }
+@media (max-width: 640px) { .section { padding-block: 5rem; } .grid { grid-template-columns: 1fr; } .card { min-height: 0; } .card h3 { margin-top: 2rem; } }

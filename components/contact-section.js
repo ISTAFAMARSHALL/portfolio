@@ -6,6 +6,7 @@ import { FaLinkedin, FaGithub, FaMedium } from "react-icons/fa";
 
 export default function ContactSection() {
     const [state, setState] = useState({ errors: null, message: null });
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     const [formData, setFormData] = useState({
         name: '',
@@ -53,6 +54,7 @@ export default function ContactSection() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setIsSubmitting(true);
 
         try {
             const response = await fetch('/api/send-email', {
@@ -78,13 +80,16 @@ export default function ContactSection() {
             }
         } catch (error) {
             setState({ errors: ['An error occurred while submitting the form. Please try again.'], message: null });
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
     return (
         <section className={styles.contactSection} id="contact">
             <div className={styles.container}>
-                <h2 className={styles.heading}>Get In Touch</h2>
+                <p className="eyebrow">Let’s work together</p><h2 className={styles.heading}>Have a launch, website, or product idea in mind?</h2>
+                <p className={styles.intro}>Whether you’re a client, recruiter, or collaborator, I’d be glad to hear what you’re building.</p>
                 <p className={styles.emailCTA}>
                     Or email me directly at{" "}
                     <a href="mailto:istafamarshall@me.com">istafamarshall@me.com</a>
@@ -126,8 +131,8 @@ export default function ContactSection() {
                             required
                         ></textarea>
                     </div>
-                    <button type="submit" className={styles.submitButton}>
-                        Send Message
+                    <button type="submit" className={styles.submitButton} disabled={isSubmitting}>
+                        {isSubmitting ? 'Sending…' : <>Send project inquiry <span aria-hidden="true">↗</span></>}
                     </button>
 
                     {/* Form Errors */}
@@ -152,6 +157,7 @@ export default function ContactSection() {
                             target="_blank"
                             rel="noopener noreferrer"
                             className={styles.socialIcon}
+                            aria-label={link.name}
                         >
                             {link.icon}
                         </a>

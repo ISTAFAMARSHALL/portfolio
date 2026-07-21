@@ -11,22 +11,16 @@ export default function Header() {
 
   const navLinks = [
     { href: "/", label: "Home" },
-    { href: "/about-me", label: "About Me" },
+    { href: "/about-me", label: "About" },
     { href: "/portfolio", label: "Portfolio" },
-    { href: "/resume", label: "Resume" },
-    { href: "/#contact", label: "Contact" },
+    { href: "/#services", label: "Services" },
   ];
 
   return (
     <header className={styles.header} id="head">
       <div className={styles.headerInner}>
         {/* Branding Section */}
-        <a href=".." className={styles.brand}>
-          Code By Istafa
-        </a>
-        <span className={styles.brandTagline}>
-          Creating meaningful apps through innovation
-        </span>
+        <Link href="/" className={styles.brand}><span>Code By</span> Istafa</Link>
 
         {/* Navigation Links */}
         <nav className={styles.nav}>
@@ -48,6 +42,7 @@ export default function Header() {
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           className={styles.menuButton}
           aria-label="Toggle navigation menu"
+          aria-expanded={isMenuOpen}
         >
           <svg
             className={styles.menuIcon}
@@ -85,10 +80,12 @@ export default function Header() {
               className={`${styles.mobileNavLink} ${
                 pathname === link.href ? styles.navLinkActive : ""
               }`}
+              onClick={() => setIsMenuOpen(false)}
             >
               {link.label}
             </Link>
           ))}
+          <Link href="/#contact" className={styles.mobileCta} onClick={() => setIsMenuOpen(false)}>Start a project</Link>
         </nav>
       )}
     </header>

@@ -68,6 +68,7 @@ let allImgs = [
 export default function ImageSlideShow (props) {
 
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
+    let selectedProjectsImgs = allImgs.filter((item) => item.alt.includes(props.slug.split('-').shift()));
 
     useEffect(() => {
         const interval = setInterval(() => {
@@ -77,14 +78,14 @@ export default function ImageSlideShow (props) {
         }, 5000);
 
         return () => clearInterval(interval);
-    }, []);
+    }, [selectedProjectsImgs.length]);
 
-    let selectedProjectsImgs = allImgs.filter((item) => item.alt.includes(props.slug.split('-').shift()));
+    if (!selectedProjectsImgs.length) return null;
 
     return (
-        <div >
+        <div style={{ width: '100%', overflow: 'hidden', borderRadius: '16px' }}>
             <Image
-                style={{width: '900px' , height: '600px'}}
+                style={{width: '100%', height: 'auto', display: 'block'}}
                 src={selectedProjectsImgs[currentImageIndex].image}
                 alt={selectedProjectsImgs[currentImageIndex].alt}
                 priority

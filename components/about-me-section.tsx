@@ -4,16 +4,14 @@ export default function AboutMeSection() {
     return (
         <section className={styles.aboutMeSection}>
             <div className={styles.container}>
-                <h2 className={styles.heading}>About Me</h2>
+                <p className="eyebrow">The perspective behind the work</p><h2 className={styles.heading}>Technical craft, grounded in people.</h2>
                 <p className={styles.bio}>
-                    From the high-stakes world of Navy missile defense to the dynamic arenas of sales and support leadership, my career is a testament to adaptability and resilience. Leveraging over 15 years of customer service expertise and a love for technology, I excel at crafting compelling user interfaces.
+                    My path has taken me from Navy missile defense to customer-facing leadership and now to building on the web. Each chapter taught me to stay clear under pressure, listen closely, and focus on what people need.
                 </p>
                 <p className={styles.bio}>
-                    My passion lies in creating visually stunning, user-friendly applications using front-end technologies like React and Next.js. With a customer-centric approach, I aim to deliver intuitive and engaging experiences that meet and exceed client expectations.
+                    Today, I bring that perspective to front-end development and product building — shaping practical, responsive experiences with React, Next.js, and a strong eye for the user journey.
                 </p>
-                <p className={styles.highlight}>
-                    Recent accomplishment: Successfully built website to launch a client&apos;s weekly luncheon initiative, <a href="https://nww-website-lunch-3.vercel.app" className={styles.siteLink} target="_blank" rel="noopener noreferrer">More Than Just a Lunch</a>
-                </p>
+                <p className={styles.highlight}>Recent work includes the <a href="https://nimbus-fug8g3dhc-istafa-anthony-marshalls-projects.vercel.app" className={styles.siteLink} target="_blank" rel="noopener noreferrer">PauseTV Landing Page</a>, a polished product presence created to introduce the new Pause TeeVee app and guide visitors to its available installation options.</p>
                 <a href="/about-me" className={styles.link}>
                     Learn more about me
                 </a>
