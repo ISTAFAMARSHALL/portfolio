@@ -4,16 +4,32 @@ export default function AboutMeSection() {
     return (
         <section className={styles.aboutMeSection}>
             <div className={styles.container}>
-                <h2 className={styles.heading}>About Me</h2>
-                <p className={styles.bio}>
-                    From the high-stakes world of Navy missile defense to the dynamic arenas of sales and support leadership, my career is a testament to adaptability and resilience. Leveraging over 15 years of customer service expertise and a love for technology, I excel at crafting compelling user interfaces.
-                </p>
-                <p className={styles.bio}>
-                    My passion lies in creating visually stunning, user-friendly applications using front-end technologies like React and Next.js. With a customer-centric approach, I aim to deliver intuitive and engaging experiences that meet and exceed client expectations.
-                </p>
-                <p className={styles.highlight}>
-                    Recent accomplishment: Successfully built website to launch a client&apos;s weekly luncheon initiative, <a href="https://nww-website-lunch-3.vercel.app" className={styles.siteLink} target="_blank" rel="noopener noreferrer">More Than Just a Lunch</a>
-                </p>
+                <span className={styles.eyebrow}>About Me</span>
+                <h2 className={styles.heading}>
+                    From Navy missile defense to building products for people
+                </h2>
+                <div className={styles.card}>
+                    <p className={styles.bio}>
+                        My background spans Navy missile-defense technology and over 15 years
+                        of customer-facing leadership. That combination of technical precision
+                        and people-first thinking now drives how I build: clean React and
+                        Next.js interfaces that are easy to use and built to help real
+                        businesses move forward.
+                    </p>
+                    <p className={styles.highlight}>
+                        Recent build:{" "}
+                        <a
+                            href="https://www.pausetv.app"
+                            className={styles.siteLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            PauseTV Landing Page
+                        </a>{" "}
+                        &mdash; the launch page I designed and built to promote Pause TeeVee,
+                        my newly shipped streaming app.
+                    </p>
+                </div>
                 <a href="/about-me" className={styles.link}>
                     Learn more about me
                 </a>
