@@ -1,61 +1,83 @@
-# **My Portfolio App**
+# Code By Istafa — Portfolio
 
-Welcome to my personal portfolio app! This application showcases my skills, projects, and achievements as a Front-End Developer specializing in React and Next.js. It is designed to give potential employers, collaborators, and clients an interactive experience of my work and technical expertise.
+Personal portfolio site for Istafa Anthony Marshall, front-end developer and product builder. Built with Next.js (App Router) and TypeScript, showcasing shipped projects — from client websites to a published App Store app — along with skills, services, and a way to get in touch.
 
----
-
-## **Features**
-- **Dynamic Hero Section**: Engaging introduction with a call to action and smooth navigation.
-- **About Me Section**: Highlights my background, skills, and professional journey.
-- **Portfolio Highlights**: Displays key projects with live demo links and code repositories.
-- **Technical Skills**: Visual representation of my technical proficiencies.
-- **Contact Section**: Easy-to-use contact form with social media links for direct engagement.
+**Live site:** [istafamarshall.com](https://istafamarshall.com)
 
 ---
 
-## **Technologies Used**
-- **Front-End**: React, Next.js, JavaScript, HTML5, CSS3
-- **Styling**: CSS Modules, Responsive Design
-- **Database**: SQLite, PostgreSQL (for backend-integrated projects)
-- **Version Control**: Git, GitHub
-- **Hosting**: Deployed using Vercel
+## Features
+
+- **Hero** — introduction and calls to action.
+- **About Me** — background, and a highlight of the most recent build.
+- **Services** — the types of projects available to build (business sites, landing pages, app interfaces, prototypes, etc.).
+- **Portfolio** — a "Selected Work" teaser on the homepage plus a full `/portfolio` grid, each project linking to its own case-study page (`/portfolio/[slug]`) with problem/solution/result, tech stack, and live links.
+- **Skills** — categorized technical skills.
+- **Contact** — a form that emails submissions via Mailjet, plus direct social links.
 
 ---
 
-## **Installation**
+## Tech Stack
+
+- **Framework:** Next.js 14 (App Router) + React 18
+- **Language:** TypeScript
+- **Styling:** CSS Modules with a shared dark design system (`app/globals.css`)
+- **Icons:** react-icons
+- **Email:** node-mailjet (contact form delivery)
+- **Hosting:** Vercel
+
+Portfolio project data lives in one shared file, `lib/projects.ts`, consumed by the homepage highlights, the full portfolio grid, and each project's detail page — add or edit a project there and it shows up consistently everywhere.
+
+---
+
+## Getting Started
+
 1. Clone the repository:
-- git clone https://github.com/your-username/portfolio-app.git
+   ```
+   git clone https://github.com/ISTAFAMARSHALL/portfolio.git
+   cd portfolio
+   ```
 
-2.	Navigate to the project directory:
-- cd portfolio-app
+2. Install dependencies:
+   ```
+   npm install
+   ```
 
-3. Ensure use of correct node version
-- nvm use 18.18.0
+3. Set up environment variables (see below).
 
-4.	Install dependencies:
-- npm install
+4. Start the development server:
+   ```
+   npm run dev
+   ```
 
-5. Start the development server:
-- npm run dev
-
-6. Open your browser and go to:
-- http://localhost:3000
-
----
-
-## **Usage**
-**Portfolio Highlights**: Click on project thumbnails to view detailed descriptions, live demos, or code repositories.
-
-**Download Resume**: Easily download my resume via the “Download My Resume” button in the Resume section.
-
-**Contact Me**:	Fill out the contact form or use the social media links to connect with me directly.
+5. Open [http://localhost:3000](http://localhost:3000).
 
 ---
 
-## **License**
+## Environment Variables
+
+The contact form sends email through Mailjet and requires an API key pair. Create a `.env.local` file in the project root:
+
+```
+MJ_APIKEY_PUBLIC=your_mailjet_public_key
+MJ_APIKEY_PRIVATE=your_mailjet_private_key
+```
+
+For the deployed site, set the same two variables in the Vercel project's Environment Variables settings.
+
+The `From`/`To` addresses are set in `pages/api/send-email.js` — that address must be a **verified sender** in your Mailjet account, or sends will fail even with valid API keys.
+
+---
+
+## Available Scripts
+
+- `npm run dev` — start the local development server
+- `npm run build` — create a production build
+- `npm run start` — run the production build locally
+- `npm run lint` — run ESLint
+
+---
+
+## License
+
 This project is licensed under the MIT License.
-
----
-
-Thank you for visiting my portfolio! I look forward to connecting with you. 😊# portfolio3.0
-# portfolio
