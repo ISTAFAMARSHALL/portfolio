@@ -10,10 +10,10 @@ export default function AboutMeSection() {
                 </h2>
                 <div className={styles.card}>
                     <p className={styles.bio}>
-                        My background spans Navy missile-defense technology and over 15 years
-                        of customer-facing leadership. That combination of technical precision
-                        and people-first thinking now drives how I build: clean React and
-                        Next.js interfaces that are easy to use and built to help real
+                        My path has taken me from Navy missile-defense technology to over 15
+                        years of customer-facing leadership. That combination of technical
+                        precision and people-first thinking now drives how I build: clean React
+                        and Next.js interfaces that are easy to use and built to help real
                         businesses move forward.
                     </p>
                     <p className={styles.highlight}>

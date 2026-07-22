@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="260" viewBox="0 0 920 260">
+  <rect x="40" y="50" width="160" height="160" rx="32" fill="#1F3864"/>
+  <text x="120" y="153" font-family="Poppins, 'Trebuchet MS', sans-serif" font-weight="700" font-size="64" letter-spacing="1" fill="#FFFFFF" text-anchor="middle">IAM</text>
+  <text x="242" y="122" font-family="Poppins, 'Trebuchet MS', sans-serif" font-weight="500" font-size="46" letter-spacing="4" fill="#1F3864">ISTAFA MARSHALL</text>
+  <text x="244" y="166" font-family="Poppins, 'Trebuchet MS', sans-serif" font-weight="400" font-size="22" letter-spacing="3" fill="#64748B">code by istafa</text>
+  <circle cx="470" cy="159" r="4" fill="#0F766E"/>
+</svg>
