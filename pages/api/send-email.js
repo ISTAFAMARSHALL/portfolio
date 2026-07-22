@@ -36,6 +36,7 @@ async function sendEmail({ to, from, subject, text, html }) {
     if (error.response) {
       console.error('Error response body:', error.response.body);
     }
+    throw error;
   }
 }
 
@@ -78,7 +79,7 @@ export default async function handler(req, res) {
       res.status(200).json({ message: 'Email sent successfully!' });
     } catch (error) {
       console.error('Error sending email:', error);
-      res.status(500).json({ message: 'Error sending email', error });
+      res.status(500).json({ message: 'Error sending email. Please try again or email me directly.' });
     }
   } else {
     res.status(405).json({ message: 'Only POST requests allowed' });
