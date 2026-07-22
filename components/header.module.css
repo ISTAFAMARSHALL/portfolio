@@ -1,129 +1,171 @@
 /* Main Header Container */
 .header {
-    background-color: #1a202c; /* Dark gray background */
-    color: white; /* White text */
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    padding: 0 16px;
-  }
-  
-  /* Header Inner Wrapper */
-  .headerInner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 64px;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  
-  /* Branding Section */
-  .brand {
-    font-size: 24px;
-    font-weight: bold;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: white;
-  }
-  
-  .brand:hover {
-    color: #38b2ac; /* Teal hover effect */
-  }
-  
+  background: rgba(5, 6, 10, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0 1.5rem;
+}
+
+/* Header Inner Wrapper */
+.headerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 1rem;
+}
+
+/* Branding Section */
+.brandGroup {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: filter 0.3s ease;
+}
+
+.brandGroup:hover .brand {
+  filter: brightness(1.25);
+}
+
+.brandTagline {
+  display: none;
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+}
+
+@media (min-width: 768px) {
   .brandTagline {
-    display: none; /* Hidden by default on small screens */
-    font-size: 14px;
-    font-style: italic;
-    color: #a0aec0; /* Light gray color */
+    display: inline;
   }
-  
-  @media (min-width: 768px) {
-    .brandTagline {
-      display: inline; /* Visible on medium and larger screens */
-    }
-  }
-  
-  /* Navigation Links */
+}
+
+/* Navigation Links */
+.nav {
+  display: none;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.navLink {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.navLink:hover {
+  color: var(--text-primary);
+}
+
+.navLinkActive {
+  color: var(--text-primary);
+  border-bottom-color: var(--accent-cyan);
+}
+
+.navCta {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--gradient-brand);
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.navCta:hover {
+  box-shadow: var(--shadow-glow-sm);
+  transform: translateY(-1px);
+}
+
+/* Mobile Menu Button */
+.menuButton {
+  display: flex;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 24px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.menuIcon {
+  width: 26px;
+  height: 26px;
+}
+
+.menuButton:hover {
+  color: var(--accent-cyan);
+}
+
+/* Mobile Navigation */
+.mobileNav {
+  display: flex;
+  flex-direction: column;
+  background: rgba(10, 14, 26, 0.98);
+  border-top: 1px solid var(--border-subtle);
+  padding: 1rem;
+  position: absolute;
+  top: 72px;
+  left: 0;
+  right: 0;
+  z-index: 999;
+}
+
+.mobileNavLink {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.65rem 0.5rem;
+  border-radius: 8px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.mobileNavLink:hover {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.mobileNavCta {
+  margin-top: 0.5rem;
+  text-align: center;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--gradient-brand);
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+}
+
+/* Responsive Design */
+@media (min-width: 768px) {
   .nav {
-    display: none; /* Hidden by default for mobile */
-    gap: 16px;
+    display: flex;
   }
-  
-  .navLink {
-    text-decoration: none;
-    color: white;
-    font-size: 16px;
-    font-weight: 500;
-    padding-bottom: 4px;
-    transition: color 0.3s ease, border-bottom 0.3s ease;
-  }
-  
-  .navLink:hover {
-    color: #38b2ac;
-  }
-  
-  .navLinkActive {
-    border-bottom: 2px solid #38b2ac; /* Teal underline for active link */
-  }
-  
-  /* Mobile Menu Button */
+
   .menuButton {
-    display: flex; /* Visible on small screens */
-    background: none;
-    border: none;
-    color: white;
-    font-size: 24px;
-    cursor: pointer;
-    transition: color 0.3s ease;
+    display: none;
   }
-  
-  .menuButton:hover {
-    color: #38b2ac;
-  }
-  
-  /* Mobile Navigation */
+
   .mobileNav {
-    display: none; /* Hidden by default */
-    flex-direction: column;
-    background-color: #2d3748; /* Dark gray background */
-    padding: 16px;
-    position: absolute;
-    top: 64px; /* Align below the header */
-    left: 0;
-    right: 0;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    z-index: 999;
+    display: none;
   }
-  
-  .mobileNavLink {
-    text-decoration: none;
-    color: white;
-    font-size: 16px;
-    font-weight: 500;
-    margin: 8px 0;
-    transition: color 0.3s ease, background-color 0.3s ease;
-  }
-  
-  .mobileNavLink:hover {
-    background-color: #38b2ac;
-    color: #1a202c;
-    padding: 8px 12px;
-    border-radius: 4px;
-  }
-  
-  /* Responsive Design */
-  @media (min-width: 768px) {
-    .nav {
-      display: flex; /* Show navigation links on larger screens */
-    }
-  
-    .menuButton {
-      display: none; /* Hide mobile menu button */
-    }
-  
-    .mobileNav {
-      display: none; /* Hide mobile navigation */
-    }
-  }
+}

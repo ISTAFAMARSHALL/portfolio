@@ -1,122 +1,97 @@
 import styles from "./portfolio-highlights.module.css";
 import Image from "next/image";
 import Link from "next/link";
-
-import smartBuyImg from "@/public/images/projects/smart-buy/SmartBuy Screenshot .jpeg";
-import stimsImg from "@/public/images/projects/stims/S.T.I.M.S Screenshot .jpeg";
-import moreThanJustaLunchImg from "@/public/images/projects/more-than-just-a-lunch/More than Just a Lunch IMG 1.png";
-
+import { projects } from "@/lib/projects";
 
 export default function PortfolioHighlights() {
+    const featuredProjects = projects.filter((project) => project.featured);
+
     return (
         <section className={styles.portfolioSection}>
             <div className={styles.container}>
-                <h2 className={styles.heading}>Portfolio Highlights</h2>
+                <span className={styles.eyebrow}>Portfolio</span>
+                <h2 className={styles.heading}>Selected Work</h2>
                 <div className={styles.grid}>
-                    {/* Project 1 */}
-                    <div className={styles.projectCard}>
-                        <Image
-                            className={styles.projectImage}
-                            src={moreThanJustaLunchImg}
-                            width={300}
-                            height={200}
-                            alt="More Than Just a Lunch App"
-                            priority
-                        />
-                        <h3 className={styles.projectTitle}>More Than Just a Lunch</h3>
-                        <p className={styles.projectDescription}>
-                            A responsive website designed to launch a weekly luncheon initiative.
-                        </p>
-                        <div className={styles.projectLinks}>
-                            <Link
-                                href="https://nww-website-lunch-3.vercel.app"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={styles.projectLink}
-                            >
-                                Live Demo
-                            </Link>
-                            <a
-                                href="https://github.com/ISTAFAMARSHALL/nww-website3.0"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={styles.projectLink}
-                            >
-                                Code Repository
-                            </a>
+                    {featuredProjects.map((project) => (
+                        <div key={project.slug} className={styles.projectCard}>
+                            {project.image ? (
+                                <Image
+                                    className={styles.projectImage}
+                                    src={project.image}
+                                    width={300}
+                                    height={200}
+                                    alt={project.title}
+                                />
+                            ) : null}
+                            <div className={styles.cardBody}>
+                                <span className={styles.typeBadge}>{project.typeBadge}</span>
+                                <h3 className={styles.projectTitle}>{project.title}</h3>
+                                <p className={styles.projectMeta}>
+                                    <strong>Purpose:</strong> {project.purpose}
+                                </p>
+                                <p className={styles.projectMeta}>
+                                    <strong>Built:</strong> {project.description}
+                                </p>
+                                <p className={styles.projectMeta}>
+                                    <strong>Result:</strong> {project.result}
+                                </p>
+                                {project.technologies.length > 0 ? (
+                                    <div className={styles.techList}>
+                                        {project.technologies.slice(0, 3).map((tech) => (
+                                            <span key={tech} className={styles.techPill}>
+                                                {tech}
+                                            </span>
+                                        ))}
+                                    </div>
+                                ) : null}
+                                <div className={styles.projectLinks}>
+                                    {project.links.map((link) =>
+                                        link.label === "View Code" ? (
+                                            <Link
+                                                key="view-details"
+                                                href={`/portfolio/${project.slug}`}
+                                                aria-label={`View Details — ${project.title}`}
+                                                className={styles.projectLink}
+                                            >
+                                                View Details
+                                            </Link>
+                                        ) : (
+                                            <a
+                                                key={link.label}
+                                                href={link.href}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                aria-label={`${link.label} — ${project.title}`}
+                                                className={styles.projectLink}
+                                            >
+                                                {link.label}
+                                            </a>
+                                        )
+                                    )}
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+
+                {/* Placeholder card for upcoming launches */}
+                <div className={styles.gridSecondary}>
+                    <div className={`${styles.projectCard} ${styles.comingSoonCard}`}>
+                        <div className={styles.cardBody}>
+                            <h3 className={styles.projectTitle}>More Projects Launching Soon</h3>
+                            <p className={styles.projectMeta}>
+                                New product builds are in progress. Check back for updates, or{" "}
+                                <a href="/#contact" className={styles.inlineLink}>
+                                    get in touch
+                                </a>{" "}
+                                to hear more.
+                            </p>
                         </div>
                     </div>
-
-                    {/* Project 2 */}
-                    <div className={styles.projectCard}>
-                        <Image
-                            className={styles.projectImage}
-                            src={smartBuyImg}
-                            width={300}
-                            height={200}
-                            alt="Smart Buy"
-                            priority
-                        />
-                        <h3 className={styles.projectTitle}>Smart Buy</h3>
-                        <p className={styles.projectDescription}>
-                            A modern e-commerce platform with intuitive navigation and sleek design.
-                        </p>
-                        <div className={styles.projectLinks}>
-                            <Link href="https://next-commerce-app-alpha.vercel.app/" 
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={styles.projectLink}
-                            >
-                                Live Demo
-                            </Link>
-                            <a
-                                href="https://github.com/ISTAFAMARSHALL/next-commerce-app"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={styles.projectLink}
-                            >
-                                Code Repository
-                            </a>
-                        </div>
-                    </div>
-
-                    {/* Project 3 */}
-                    {/* <div className={styles.projectCard}>
-                        <Image
-                            className={styles.projectImage}
-                            src={stimsImg}
-                            width={300}
-                            height={200}
-                            alt="S.T.I.M.S"
-                            priority
-                        />
-                        <h3 className={styles.projectTitle}>S.T.I.M.S</h3>
-                        <p className={styles.projectDescription}>
-                            A streamlined task and inventory management system.
-                        </p>
-                        <div className={styles.projectLinks}>
-                            <Link href="/portfolio/stims" 
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={styles.projectLink}
-                            >
-                                Live Demo
-                            </Link>
-                            <a
-                                href="https://github.com/your-repo/stims"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={styles.projectLink}
-                            >
-                                Code Repository
-                            </a>
-                        </div>
-                    </div> */}
                 </div>
                 <Link href="/portfolio" className={styles.viewAllButton}>
                     View All Projects
                 </Link>
-                
             </div>
         </section>
     );

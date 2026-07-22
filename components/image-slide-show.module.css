@@ -1,0 +1,9 @@
+.slideWrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+}
+
+.slideImage {
+    object-fit: cover;
+}
