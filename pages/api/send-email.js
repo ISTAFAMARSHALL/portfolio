@@ -1,11 +1,6 @@
 import mailjet from 'node-mailjet';
-import dotenv from 'dotenv';
-
-dotenv.config();
-
-const mj = mailjet.apiConnect(process.env.MJ_APIKEY_PUBLIC, process.env.MJ_APIKEY_PRIVATE);
-
-async function sendEmail({ to, from, subject, text, html }) {
+async function sendEmail({ to, from, subject, text, html, publicKey, privateKey }) {
+  const mj = mailjet.apiConnect(publicKey, privateKey);
   const request = mj
     .post("send", { version: 'v3.1' })
     .request({
@@ -41,47 +36,47 @@ async function sendEmail({ to, from, subject, text, html }) {
 }
 
 export default async function handler(req, res) {
-  if (req.method === 'POST') {
-    const {
-      name,
-      email,
-      message,
-    } = req.body;
+  if (req.method !== 'POST') {
+    return res.status(405).json({ message: 'Only POST requests are allowed.' });
+  }
 
-    // Validation: Ensure no required fields are blank
-    if (
-      !name ||
-      !email ||
-      !message
-    ) {
-      return res.status(400).json({ message: 'All fields are required. Please fill out the entire form.' });
-    }
+  const {
+    name,
+    email,
+    message,
+  } = req.body;
 
-    try {
-      await sendEmail({
-        to: 'istafamarshall@me.com', // Place email you want this email sent to here
-        from: 'istafamarshall@me.com', // Use the email address you've verified with Mailjet
-        subject: 'Contact from your Portfolio',
-        text: `${name} wants to connect`,
-        html: `
-          <h3>You received a request to connect!</h3>
-          <ul>
-            <li><strong>Full Name:</strong> ${name}</li>
-            <br></br>
-            <li><strong>Email:</strong> ${email}</li>
-            <br></br>
-            <br></br>
-            <li><strong>Message:</strong> ${message}</li>
-          </ul>
-        `,
-      });
+  if (!name || !email || !message) {
+    return res.status(400).json({ message: 'All fields are required. Please fill out the entire form.' });
+  }
 
-      res.status(200).json({ message: 'Email sent successfully!' });
-    } catch (error) {
-      console.error('Error sending email:', error);
-      res.status(500).json({ message: 'Error sending email', error });
-    }
-  } else {
-    res.status(405).json({ message: 'Only POST requests allowed' });
+  const publicKey = process.env.MJ_APIKEY_PUBLIC;
+  const privateKey = process.env.MJ_APIKEY_PRIVATE;
+
+  if (!publicKey || !privateKey) {
+    console.error('Mailjet environment variables are not configured.');
+    return res.status(503).json({ message: 'The contact form is temporarily unavailable. Please email me directly instead.' });
+  }
+
+  try {
+    await sendEmail({
+      to: 'istafamarshall@me.com',
+      from: 'istafamarshall@me.com',
+      subject: 'Contact from your Portfolio',
+      text: `${name} wants to connect. Email: ${email}. Message: ${message}`,
+      html: `
+        <h3>You received a request to connect!</h3>
+        <p><strong>Full Name:</strong> ${name}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Message:</strong> ${message}</p>
+      `,
+      publicKey,
+      privateKey,
+    });
+
+    return res.status(200).json({ message: 'Email sent successfully!' });
+  } catch (error) {
+    console.error('Error sending email:', error);
+    return res.status(502).json({ message: 'Unable to send your message right now. Please email me directly instead.' });
   }
 }

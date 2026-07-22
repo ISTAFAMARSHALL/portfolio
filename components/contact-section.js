@@ -65,7 +65,10 @@ export default function ContactSection() {
                 body: JSON.stringify(formData),
             });
 
-            const result = await response.json();
+            const contentType = response.headers.get('content-type');
+            const result = contentType?.includes('application/json')
+                ? await response.json()
+                : { message: 'Unable to submit the form right now. Please email me directly instead.' };
 
             if (response.ok) {
                 setState({ errors: null, message: 'Form submitted successfully!' });
@@ -76,7 +79,7 @@ export default function ContactSection() {
                     message: '',
                 });
             } else {
-                setState({ errors: [result.message], message: null });
+                setState({ errors: [result.message || 'Unable to submit the form right now. Please email me directly instead.'], message: null });
             }
         } catch (error) {
             setState({ errors: ['An error occurred while submitting the form. Please try again.'], message: null });
