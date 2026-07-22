@@ -56,6 +56,8 @@ export const metadata: Metadata = {
   title: { default: "Istafa Anthony Marshall | Front-End Developer & Product Builder", template: "%s | Code By Istafa" },
   description: "Istafa Anthony Marshall is a front-end developer and product builder creating polished websites, landing pages, and app experiences.",
   keywords: ["Istafa Anthony Marshall", "Code By Istafa", "front-end developer", "product builder", "Next.js developer"],
+  manifest: "/manifest.json",
+  icons: { icon: "/favicon.ico", shortcut: "/favicon.ico", apple: "/apple-touch-icon.png" },
   openGraph: { title: "Istafa Anthony Marshall | Front-End Developer & Product Builder", description: "Polished websites, landing pages, and app experiences built with product thinking.", url: "https://istafamarshall.com", siteName: "Code By Istafa", type: "website" },
   twitter: { card: "summary", title: "Istafa Anthony Marshall | Front-End Developer & Product Builder", description: "Polished websites, landing pages, and app experiences built with product thinking." },
 };
