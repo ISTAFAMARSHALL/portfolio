@@ -92,7 +92,9 @@ export default function PortfolioPage() {
               </div>
             </div>
           ))}
+        </div>
 
+        <div className={styles.gridSecondary}>
           <div className={`${styles.projectCard} ${styles.comingSoonCard}`}>
             <div className={styles.cardBody}>
               <h3 className={styles.projectTitle}>More Projects Launching Soon</h3>
