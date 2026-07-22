@@ -34,6 +34,20 @@
     text-align: left;
 }
 
+.gridSecondary {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2rem;
+    text-align: left;
+}
+
+.gridSecondary .projectCard {
+    flex: 1 1 320px;
+    max-width: 380px;
+}
+
 .projectCard {
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
     border: 1px solid var(--border-subtle);
@@ -116,6 +130,7 @@
 .projectLinks {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 0.75rem;
     margin-top: auto;
 }

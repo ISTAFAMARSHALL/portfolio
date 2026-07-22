@@ -69,9 +69,6 @@ export default function PortfolioPage() {
                     ))}
                   </ul>
                 ) : null}
-                {project.metaBadge ? (
-                  <p className={styles.metaBadge}>{project.metaBadge}</p>
-                ) : null}
                 <div className={styles.projectLinkList}>
                   <a
                     href={`/portfolio/${project.slug}`}

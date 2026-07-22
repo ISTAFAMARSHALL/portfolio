@@ -37,7 +37,20 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 1.5rem;
+}
+
+.gridSecondary {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
     margin-bottom: 3rem;
+}
+
+.gridSecondary .card {
+    flex: 1 1 260px;
+    max-width: 320px;
 }
 
 .card {

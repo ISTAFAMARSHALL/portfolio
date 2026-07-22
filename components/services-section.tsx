@@ -48,6 +48,9 @@ const services = [
 ];
 
 export default function ServicesSection() {
+    const primaryServices = services.slice(0, 4);
+    const secondaryServices = services.slice(4);
+
     return (
         <section className={styles.servicesSection}>
             <div className={styles.container}>
@@ -59,7 +62,16 @@ export default function ServicesSection() {
                     to use.
                 </p>
                 <div className={styles.grid}>
-                    {services.map((service) => (
+                    {primaryServices.map((service) => (
+                        <div key={service.title} className={styles.card}>
+                            <div className={styles.icon}>{service.icon}</div>
+                            <h3 className={styles.cardTitle}>{service.title}</h3>
+                            <p className={styles.cardDescription}>{service.description}</p>
+                        </div>
+                    ))}
+                </div>
+                <div className={styles.gridSecondary}>
+                    {secondaryServices.map((service) => (
                         <div key={service.title} className={styles.card}>
                             <div className={styles.icon}>{service.icon}</div>
                             <h3 className={styles.cardTitle}>{service.title}</h3>

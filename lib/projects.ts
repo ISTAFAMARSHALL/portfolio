@@ -39,7 +39,7 @@ export const projects: Project[] = [
       "A polished product landing page for the PauseTV brand, designed to explain the app, guide users to supported installation options, and create a stronger public product presence.",
     result:
       "Live and serving as the public landing page and install guide for Pause TeeVee.",
-    technologies: ["Next.js", "TypeScript"],
+    technologies: ["Next.js", "React", "TypeScript"],
     features: [
       "Platform download links for iPhone/iPad, Apple TV, and Fire TV",
       "Step-by-step Fire TV sideload installation guide",
@@ -63,7 +63,13 @@ export const projects: Project[] = [
       "A streaming app experience built to give users a clean, simple way to access their media across supported devices.",
     result:
       "Published on the App Store and available for iPhone, iPad, Apple TV, and Fire TV (via sideload).",
-    technologies: [],
+    technologies: [
+      "React Native (Expo)",
+      "Vite",
+      "Supabase",
+      "VLCKit",
+      "Expo SQLite",
+    ],
     features: [
       "Live TV, movies, and series organization",
       "Electronic Program Guide (EPG) support",
@@ -94,7 +100,13 @@ export const projects: Project[] = [
       "A modern web project focused on clean interface design, responsive layout, and practical front-end development, including subscription plan selection and account flows.",
     result:
       "Deployed as a live demo showcasing the front-end experience, plans, and account flows.",
-    technologies: [],
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Supabase",
+      "Puppeteer-core",
+    ],
     features: [],
     image: nimbusImg,
     hasGallery: false,

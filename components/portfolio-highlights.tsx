@@ -37,7 +37,7 @@ export default function PortfolioHighlights() {
                                 </p>
                                 {project.technologies.length > 0 ? (
                                     <div className={styles.techList}>
-                                        {project.technologies.map((tech) => (
+                                        {project.technologies.slice(0, 3).map((tech) => (
                                             <span key={tech} className={styles.techPill}>
                                                 {tech}
                                             </span>
@@ -45,24 +45,37 @@ export default function PortfolioHighlights() {
                                     </div>
                                 ) : null}
                                 <div className={styles.projectLinks}>
-                                    {project.links.map((link) => (
-                                        <a
-                                            key={link.label}
-                                            href={link.href}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            aria-label={`${link.label} — ${project.title}`}
-                                            className={styles.projectLink}
-                                        >
-                                            {link.label}
-                                        </a>
-                                    ))}
+                                    {project.links.map((link) =>
+                                        link.label === "View Code" ? (
+                                            <Link
+                                                key="view-details"
+                                                href={`/portfolio/${project.slug}`}
+                                                aria-label={`View Details — ${project.title}`}
+                                                className={styles.projectLink}
+                                            >
+                                                View Details
+                                            </Link>
+                                        ) : (
+                                            <a
+                                                key={link.label}
+                                                href={link.href}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                aria-label={`${link.label} — ${project.title}`}
+                                                className={styles.projectLink}
+                                            >
+                                                {link.label}
+                                            </a>
+                                        )
+                                    )}
                                 </div>
                             </div>
                         </div>
                     ))}
+                </div>
 
-                    {/* Placeholder card for upcoming launches */}
+                {/* Placeholder card for upcoming launches */}
+                <div className={styles.gridSecondary}>
                     <div className={`${styles.projectCard} ${styles.comingSoonCard}`}>
                         <div className={styles.cardBody}>
                             <h3 className={styles.projectTitle}>More Projects Launching Soon</h3>
