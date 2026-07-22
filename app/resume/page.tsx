@@ -18,30 +18,32 @@ export default function ResumePage() {
     <section className={styles.resumeSection}>
       {/* Header with Download Button */}
       <div className={styles.headerWrapper}>
-        <h1 className={styles.heading}>My Resume</h1>
+        <div>
+          <p className="eyebrow">Resume</p>
+          <h1 className={styles.heading}>Experience, skills, and product focus.</h1>
+          <p className={styles.intro}>A quick view of my front-end development background and the tools I use to build thoughtful digital experiences.</p>
+        </div>
         <a
           href="/resumes/NEW-FRONT_END-RESUME-ver.-2.pdf"
           download="Istafa_A_Marshall_Resume.pdf"
           className={styles.downloadButton}
-          aria-label="Download My Resume"
+          aria-label="Download Istafa Marshall's resume as a PDF"
+          title="Download resume PDF"
         >
           <FiDownload className={styles.downloadIcon} />
         </a>
       </div>
 
-      {/* Image-Based Resume */}
       <div className={styles.resumeImageWrapper}>
         <Image
           src={resume2}
           alt="Istafa A Marshall's Resume"
           priority
           className={styles.resumeImage}
-          layout="intrinsic"
           sizes="(max-width: 768px) 100vw, 50vw"
         />
       </div>
 
-      {/* Skills Section */}
       <div className={styles.details}>
         <h2 className={styles.subheading}>Skills</h2>
         <ul className={styles.skillsList}>

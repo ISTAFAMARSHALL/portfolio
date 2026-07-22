@@ -1,88 +1,14 @@
-/* Wrapper for the resume section */
-.resumeSection {
-    padding: 2rem;
-    text-align: center;
-    font-family: Arial, sans-serif;
-  }
-  
-  /* Header wrapper for My Resume and Download Button */
-  .headerWrapper {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 2rem;
-  }
-  
-  .heading {
-    font-size: 2.5rem;
-    color: #1a202c;
-  }
-  
-  /* Download button */
-
-  .downloadButton {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #3182ce;
-    color: white;
-    padding: 0.5rem;
-    border-radius: 50%;
-    width: 2.5rem;
-    height: 2.5rem;
-    text-decoration: none;
-    transition: background-color 0.3s ease;
-  }
-  
-  .downloadButton:hover {
-    background-color: #2b6cb0;
-  }
-  
-  .downloadIcon {
-    width: 1.5rem;
-    height: 1.5rem;
-  }
-  
-  
-  /* Resume Image Wrapper */
-  .resumeImageWrapper {
-    margin: 2rem 0;
-  }
-  
-  .resumeImage {
-    max-width: 100%;
-    border-radius: 10px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  }
-  
-  /* Skills Section */
-  .details {
-    margin-top: 2rem;
-  }
-  
-  .subheading {
-    font-size: 1.8rem;
-    margin-bottom: 1rem;
-    color: #1a202c;
-  }
-  
-  .skillsList {
-    list-style: none;
-    padding: 0;
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-  
-  .skillItem {
-    font-size: 1rem;
-    color: #4a5568;
-    background-color: #f7fafc;
-    padding: 0.5rem 1rem;
-    border-radius: 5px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  }
-  
-  
+.resumeSection { max-width:1180px; margin:auto; padding:6rem 1.5rem; }
+.headerWrapper { display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; max-width:820px; margin-bottom:3rem; }
+.heading { max-width:720px; font-size:clamp(2.5rem,5vw,4.5rem); letter-spacing:-.07em; line-height:1; }
+.intro { max-width:620px; margin-top:1.2rem; color:var(--muted); line-height:1.65; }
+.downloadButton { display:inline-flex; flex:0 0 auto; align-items:center; justify-content:center; width:3.2rem; height:3.2rem; border:1px solid var(--line); border-radius:50%; color:var(--ink); background:rgba(255,255,255,.035); transition:transform .2s ease,border-color .2s ease,background .2s ease; }
+.downloadButton:hover { transform:translateY(-2px); border-color:var(--aqua); background:rgba(102,227,255,.1); }
+.downloadIcon { width:1.2rem; height:1.2rem; }
+.resumeImageWrapper { overflow:hidden; border:1px solid var(--line); border-radius:var(--radius-lg); background:var(--surface); box-shadow:0 20px 60px rgba(0,0,0,.2); }
+.resumeImage { display:block; width:100%; height:auto; }
+.details { margin-top:2rem; padding:1.5rem; border:1px solid var(--line); border-radius:var(--radius-lg); background:rgba(255,255,255,.035); }
+.subheading { font-size:1.25rem; letter-spacing:-.03em; }
+.skillsList { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1rem; list-style:none; }
+.skillItem { padding:.4rem .65rem; border:1px solid var(--line); border-radius:99px; color:var(--muted); font-size:.84rem; }
+@media(max-width:650px){.resumeSection{padding-block:4.5rem}.headerWrapper{align-items:flex-start; flex-direction:column; gap:1.5rem}.downloadButton{width:3rem;height:3rem}}

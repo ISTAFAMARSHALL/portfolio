@@ -28,7 +28,7 @@ export default function PortfolioHighlights() {
                   <h3 className={styles.projectTitle}>{project.title}</h3>
                   <p className={styles.projectDescription}>{project.summary}</p>
                   <p className={styles.meta}><strong>Built:</strong> {project.built}</p>
-                  {project.technologies.length > 0 && <ul className={styles.techList}>{project.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>}
+                  {(project.cardTechnologies ?? project.technologies).length > 0 && <ul className={styles.techList}>{(project.cardTechnologies ?? project.technologies).map((technology) => <li key={technology}>{technology}</li>)}</ul>}
                   <div className={styles.projectLinks}>
                     {project.caseStudy !== false && <Link href={`/portfolio/${project.slug}`} className={styles.projectLink}>Case study <span aria-hidden="true">↗</span></Link>}
                     {liveDemo?.href && <a href={liveDemo.href} target="_blank" rel="noopener noreferrer" className={styles.demoLink}>Live demo</a>}

@@ -70,6 +70,14 @@ export default function AboutMe() {
             I blend my technical expertise and customer-focused approach to
             create impactful applications.
           </p>
+          <a
+            href="/resumes/NEW-FRONT_END-RESUME-ver.-2.pdf"
+            download="Istafa_A_Marshall_Resume.pdf"
+            className={styles.resumeButton}
+            aria-label="Download Istafa Marshall's resume as a PDF"
+          >
+            Download Resume <span aria-hidden="true">↓</span>
+          </a>
         </div>
       </div>
 

@@ -65,10 +65,10 @@ let allImgs = [
     {image: moreThanJustaLunchappImg6, alt:'more-than-just-a-lunch-appIMG6'},
 ]
 
-export default function ImageSlideShow (props) {
+export default function ImageSlideShow ({ slug, image }) {
 
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
-    let selectedProjectsImgs = allImgs.filter((item) => item.alt.includes(props.slug.split('-').shift()));
+    let selectedProjectsImgs = allImgs.filter((item) => item.alt.includes(slug.split('-').shift()));
 
     useEffect(() => {
         const interval = setInterval(() => {
@@ -80,7 +80,20 @@ export default function ImageSlideShow (props) {
         return () => clearInterval(interval);
     }, [selectedProjectsImgs.length]);
 
-    if (!selectedProjectsImgs.length) return null;
+    if (!selectedProjectsImgs.length && !image) return null;
+
+    if (!selectedProjectsImgs.length) {
+        return (
+            <div style={{ width: '100%', overflow: 'hidden', borderRadius: '16px' }}>
+                <Image
+                    style={{ width: '100%', height: 'auto', display: 'block' }}
+                    src={image}
+                    alt={`Screenshot of ${slug}`}
+                    priority
+                />
+            </div>
+        );
+    }
 
     return (
         <div style={{ width: '100%', overflow: 'hidden', borderRadius: '16px' }}>

@@ -27,9 +27,9 @@ export default function PortfolioPage() {
               <h2 className={styles.projectTitle}>{project.title}</h2>
               <p className={styles.projectDescription}>{project.summary}</p>
               <p className={styles.purpose}><strong>Purpose:</strong> {project.purpose}</p>
-              {project.technologies.length > 0 && (
+              {(project.cardTechnologies ?? project.technologies).length > 0 && (
                 <ul className={styles.techList} aria-label={`${project.title} technologies`}>
-                  {project.technologies.map((tech) => <li key={tech} className={styles.techItem}>{tech}</li>)}
+                  {(project.cardTechnologies ?? project.technologies).map((tech) => <li key={tech} className={styles.techItem}>{tech}</li>)}
                 </ul>
               )}
               <div className={styles.projectLinkList}>
