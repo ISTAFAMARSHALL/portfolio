@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { FiDownload } from 'react-icons/fi';
 import Image from "next/image";
-import resume2 from "@/public/resumes/New_Resume_Sept 2024.png";
+import resume2 from "@/public/resumes/New_Resume_2026.png";
 import styles from "./resume.module.css";
 
 export const metadata: Metadata = {
@@ -27,7 +27,7 @@ export default function ResumePage() {
       <div className={styles.headerWrapper}>
         <h1 className={styles.heading}>My Resume</h1>
         <a
-          href="/resumes/NEW-FRONT_END-RESUME-ver.-2.pdf"
+          href="/resumes/NEW-FRONT_END-RESUME-2026.pdf"
           download="Istafa_A_Marshall_Resume.pdf"
           className={styles.downloadButton}
           aria-label="Download My Resume"
